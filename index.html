@@ -148,14 +148,14 @@ canvas#game{display:block;width:100%;height:auto}
     </div>
     <div class="abtns">
       <button class="abtn" data-k="KeyE" aria-label="Talk or use">Use</button>
-      <button class="abtn a" data-k="Space" aria-label="Swing staff">Staff</button>
+      <button class="abtn a" data-k="Space" aria-label="Swing Magic Scepter">Scepter</button>
       <button class="abtn h" data-k="KeyH" aria-label="Hint">Hint</button>
     </div>
   </div>
   <div class="legend">
     <span><b>Arrows / WASD</b>move</span>
     <span><b>E / Enter</b>talk, open, read</span>
-    <span><b>Space</b>staff</span>
+    <span><b>Space</b>Magic Scepter</span>
     <span><b>Walk into a crate</b>push</span>
     <span><b>H</b>hint</span>
   </div>
@@ -1295,8 +1295,8 @@ function newGame() {
     'Lumi|A storm scattered its four light stones all over the land, and now the lighthouse is dark.',
   ], () => ask('Lumi|Will you help me find them? Oh, and are you any good at riddles?', ['Of course I am', 'Not really'], i => {
     game.riddleBrag = i === 0;
-    say([i === 0 ? 'Lumi|Ha! We\'ll see about that.' : 'Lumi|That\'s okay. I\'m terrible at them too.', 'Lumi|Here, take my staff. Swing it with Space (or the Staff button).', 'Lumi|If you ever get lost, press H and I\'ll give you a hint.'],
-      () => { game.hasStaff = true; sfx('item'); say('You got Lumi\'s Staff!'); });
+    say([i === 0 ? 'Lumi|Ha! We\'ll see about that.' : 'Lumi|That\'s okay. I\'m terrible at them too.', 'Lumi|Here, take my Magic Scepter. Swing it with Space (or the Magic Scepter button).', 'Lumi|If you ever get lost, press H and I\'ll give you a hint.'],
+      () => { game.hasStaff = true; sfx('item'); say('You got Lumi\'s Magic Scepter!'); });
   })), 700);
 }
 
@@ -1518,7 +1518,7 @@ function hint() {
   if (G.letterOn) L.push('Lumi|Check the bench at the overlook. Something is waiting for you there.');
   else if (G.stones.size >= 4) L.push('Lumi|Go east through the ruins, past where the mist was, and use the lighthouse door.');
   else {
-    if (!G.stones.has('meadow')) L.push(G.chestShown.meadow ? 'Lumi|A chest appeared in the flower field south of the meadow path. Open it!' : 'Lumi|Grumpy slimes are guarding the flower field south of the meadow path. Bonk them with the staff!');
+    if (!G.stones.has('meadow')) L.push(G.chestShown.meadow ? 'Lumi|A chest appeared in the flower field south of the meadow path. Open it!' : 'Lumi|Grumpy slimes are guarding the flower field south of the meadow path. Bonk them with the Magic Scepter!');
     if (!G.stones.has('grandma')) L.push(!G.roseMet ? 'Lumi|Visit Willow Village, east across the bridge, and say hi to Grandma Rose.' : 'Lumi|Rose\'s 3 bluebells are hidden around the village. Look for blue sparkles! (' + G.bluebells + '/3)');
     if (!G.stones.has('woods')) {
       if (!G.shears) L.push(!G.tomMet ? 'Lumi|The woods north of the meadow are blocked by brambles. Tom the gardener in the village might help.' : G.cat.state === 'follow' ? 'Lumi|Take Mochi back to Tom in the village.' : 'Lumi|Mochi is hiding in the bushes just west of the bridge. She\'s fast, keep after her!');
